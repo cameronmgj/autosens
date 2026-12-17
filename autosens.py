@@ -25,19 +25,18 @@ def main():
 
 
 steamGamesList = utils.getSteamGames()
+print("steam games:", steamGamesList)
 
-print(steamGamesList)
-
-falloutId = "228980"
-
+falloutId = "38400"
 falloutFilePath = utils.getFilePathById(falloutId)
+print("fallout file path:", falloutFilePath)
 
-print(falloutFilePath)
+print("fallout sens from game files:", utils.getSensFromGameFilesById(falloutId))
+utils.setSensByIdFromBase(falloutId) # sets fallouts sens in csv, scaled on the base sens
+print("fallout sens multiplier:", utils.getMultiplierById(falloutId))
 
-falloutName = utils.getGameTitleById(falloutId)
-
-print(falloutName)
-
-falloutMultiplier = utils.getMultiplierById(falloutId)
-
-print(falloutMultiplier)
+newSens = float(input("new base sens: "))
+utils.setBaseSens(newSens)
+#THEN UPDATE ALL GAMES SENSITIVITIES IN THEIR GAME FILES
+utils.setSensByIdFromBase(falloutId)
+print("updated fallout sens stored in game files:", utils.getSensFromGameFilesById(falloutId))
